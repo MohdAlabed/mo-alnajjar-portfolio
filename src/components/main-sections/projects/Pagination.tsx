@@ -10,6 +10,19 @@ type PaginationProps = {
     projects: readonly IProjectPreview[];
 };
 
+const navigationButtonClasses = [
+    "inline-flex h-10 w-10 items-center justify-center",
+    "rounded-full border border-zinc-700/80",
+    "bg-zinc-800/90 text-zinc-200",
+    "shadow-md shadow-black/20",
+    "transition-all duration-200",
+    "enabled:hover:bg-zinc-700 enabled:active:bg-zinc-700",
+    "enabled:hover:border-zinc-600 enabled:active:border-zinc-600",
+    "disabled:opacity-55",
+    "disabled:cursor-default",
+    "cursor-pointer",
+].join(" ");
+
 export default function Pagination({ projects }: PaginationProps) {
     const [page, setPage] = useState(0);
     
@@ -35,12 +48,12 @@ export default function Pagination({ projects }: PaginationProps) {
             {totalPages > 1 && (
                 <nav aria-label="Projects pagination" className="flex w-full justify-end gap-3 pe-6 py-4">
 
-                    <button type="button" onClick={handlePrevious} disabled={currentPageIndex === 0}  aria-label="Previous projects page" aria-controls="projects-list"  className='inline-flex h-10 w-10 items-center justify-center bg-zinc-800/80 hover:bg-zinc-700 active:bg-zinc-700 text-white rounded-full transition-colors hover: disabled:opacity-40 disabled:hover:bg-zinc-800/80 cursor-pointer disabled:cursor-default'
+                    <button type="button" onClick={handlePrevious} disabled={currentPageIndex === 0}  aria-label="Previous projects page" aria-controls="projects-list"  className={navigationButtonClasses}
                     >
                         <ChevronLeft size={28} aria-hidden="true" />
                     </button>
 
-                    <button type="button" onClick={handleNext} disabled={currentPageIndex === totalPages - 1} aria-label="Next projects page" aria-controls="projects-list" className='inline-flex h-10 w-10 items-center justify-center bg-zinc-800/80 hover:bg-zinc-700 active:bg-zinc-700 text-white rounded-full transition-colors disabled:opacity-40 disabled:hover:bg-zinc-800/80 cursor-pointer disabled:cursor-default'
+                    <button type="button" onClick={handleNext} disabled={currentPageIndex === totalPages - 1} aria-label="Next projects page" aria-controls="projects-list" className={navigationButtonClasses}
                     >
                         <ChevronRight size={28} aria-hidden="true" />
                     </button>
@@ -48,7 +61,7 @@ export default function Pagination({ projects }: PaginationProps) {
             )}
                     
             {/* Visible Projects */}
-            <div id="projects-list" className="flex flex-col w-full min-h-144">
+            <div key={currentPageIndex} id="projects-list" className="flex flex-col w-full min-h-144 transition-opacity duration-200 ease-out [@starting-style]:opacity-0">
                 {visibleProjects.map((project) => (
                     <ProjectsCard
                         key={project.projectSlug}
