@@ -10,7 +10,7 @@ const ToolsSection = dynamic(() => import('@/components/main-sections/tools-sect
   ssr: true 
 });
 
-const ProjectsSection = dynamic(() => import('@/components/main-sections/projects-section'), {
+const ProjectsSection = dynamic(() => import('@/components/main-sections/projects/projects-section'), {
   loading: () => <div className="h-96 animate-pulse bg-zinc-900 rounded-xl" />,
   ssr: true
 });
@@ -30,13 +30,13 @@ const profileItems: profileItem[] = [
 export default function Home() {
 
   return (
-    <main className="w-full min-h-screen bg-black text-zinc-200 selection:bg-cyan-500/30">
+    <main className="w-full min-h-screen bg-black text-zinc-200">
       {/* The Client Logic Bridge */}
       <MainPageClient />
       
       <div className="container mx-auto max-w-6xl px-2 md:px-8">
         <div id='hero' className='h-24 lg:h-22'></div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-[42px]">
 
           {/* Left Column: Profile */}
           <aside className="lg:col-span-4 bg-zinc-900/40 border border-zinc-800 backdrop-blur-md rounded-3xl p-6 lg:sticky lg:top-12 shadow-2xl mx-4"> 

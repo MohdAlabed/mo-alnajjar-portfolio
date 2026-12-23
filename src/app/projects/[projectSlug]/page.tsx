@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     return (
         <main className='min-h-screen text-white bg-black'>
-            <div className='container max-w-7xl mx-auto px-6 pb-6 my-24 lg:px-10 lg:pb-10  grid grid-cols-1 lg:grid-cols-12 gap-10 items-start'>
+            <div className='container max-w-7xl mx-auto px-6 pb-6 my-24 lg:px-10 lg:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start'>
                 
                 {/* Left Column: Images, and metadata */}
                 <aside className='lg:col-span-4 lg:sticky lg:top-10 space-y-6'>

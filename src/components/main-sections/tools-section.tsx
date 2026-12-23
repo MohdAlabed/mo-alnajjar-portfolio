@@ -11,6 +11,7 @@ const ToolsSection = () => {
               order='01'
               subtitle="Building high-performance web architecture with Next.js and modern design systems." 
               color="cyan" 
+              className = 'mb-10'
             />
             <ul className="grid w-full grid-cols-[repeat(auto-fill,minmax(120px,1fr))] px-3 lg:px-8 gap-x-5 gap-y-8">
               {TOOLS_LIST.map(({ id, ...tool }) => (
@@ -25,6 +26,7 @@ const ToolsSection = () => {
               order='02'
               subtitle="Extracting value through rigorous data cleaning, analysis, and foundational AI integration." 
               color="orange" 
+              className = 'mb-10'
             />
             <ul className="grid w-full grid-cols-[repeat(auto-fill,minmax(120px,1fr))] px-3 lg:px-8 gap-x-5 gap-y-8">
               {PYLIBRARIES_LIST.map(({ id, ...tool }) => (

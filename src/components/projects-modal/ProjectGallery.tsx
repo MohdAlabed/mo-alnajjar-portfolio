@@ -8,7 +8,7 @@ export type ProjectImage = {
   imageUrl: string;
   altText: string;
 };
- 
+
 interface ProjectGalleryProps {
   images: ProjectImage[];
   autoPlayInterval?: number;

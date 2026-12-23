@@ -26,13 +26,14 @@ interface SectionHeaderProps {
   order: string;
   subtitle?: string;
   color: ColorKeys;
+  className?: string
 }
 
-const SectionHeader = ({ title, order, subtitle, color }: SectionHeaderProps) => {
+const SectionHeader = ({ title, order, subtitle, color, className = '' }: SectionHeaderProps) => {
     const sectionColor = COLOR_VARIANTS[color];
 
     return (
-        <header className="flex flex-col mb-10 pt-16 mx-2">
+        <header className={`flex flex-col pt-16 mx-2 ${className}`}>
             <div className="flex items-center gap-4 mb-2">
                 <span className={`relative flex items-center justify-center w-5 h-5 border ${sectionColor.border} rounded-full`}>
                     <span className={`absolute animate-ping inline-flex h-full w-full rounded-full opacity-60 ${sectionColor.ping}`} style={{ willChange: 'transform, opacity' }}></span>

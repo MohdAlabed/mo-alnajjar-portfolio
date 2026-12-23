@@ -1,5 +1,7 @@
+import "server-only";
+
 import { PROJECTS_LIST } from "@/data/projects";
-import { IProjectPreview } from "@/types/projects";
+import type { IProjectPreview } from "@/types/projects";
 
 const MAX_DESC_LENGTH = 120; 
 
