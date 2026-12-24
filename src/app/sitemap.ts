@@ -10,12 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date("2026-05-30"),
+      lastModified: new Date("2026-12-24"),
     },
     //resume route
     {
       url: `${baseUrl}/docs/mohammed-alnajjar-resume.pdf`,
-      lastModified: new Date("2026-05-21"),
+      lastModified: new Date("2026-12-24"),
     },
   ];
 
