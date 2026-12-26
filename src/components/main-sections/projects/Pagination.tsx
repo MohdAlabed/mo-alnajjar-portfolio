@@ -46,7 +46,7 @@ export default function Pagination({ projects }: PaginationProps) {
         <>
             {/* Pagination Controls */}
             {totalPages > 1 && (
-                <nav aria-label="Projects pagination" className="flex w-full justify-end gap-3 pe-6 py-4">
+                <nav aria-label="Projects pagination" className="flex w-full justify-end gap-3 md:pe-6 pe-3 py-4">
 
                     <button type="button" onClick={handlePrevious} disabled={currentPageIndex === 0}  aria-label="Previous projects page" aria-controls="projects-list"  className={navigationButtonClasses}
                     >
